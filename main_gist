@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define M 40          // Число бинов (элементов массива-счетчика)
+#define N 100000      // Сколько раз «разыгрываем» число
+
+int main() {
+    int counters[M] = {0}; // Массив счетчиков, обнуляем всё
+    srand(time(NULL));     // Инициализация генератора случайных чисел
+
+    for (int i = 0; i < N; i++) {
+        // 1. Генерируем число в диапазоне [0, 1]
+        double x = (double)rand() / RAND_MAX;
+
+        // 2. Масштабное преобразование в номер бина
+        int index = (int)(x * M);
+
+        // Защита: если x выпало ровно 1.0, индекс будет M (выход за границы)
+        if (index >= M) index = M - 1;
+
+        // 3. Увеличиваем счетчик соответствующего бина
+        counters[index]++;
+    }
+
+    // Вывод результатов (ход работы программы)
+    printf("Bin Index\tCount\n");
+    for (int i = 0; i < M; i++) {
+        printf("%d\t\t%d\n", i, counters[i]);
+    }
+
+    return 0;
+}
